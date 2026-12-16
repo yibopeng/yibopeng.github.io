@@ -1,446 +1,250 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="google-site-verification" content="xvtKjSbyjWf_wzVSFk-r3PCULwSug5LgnF8NVyMuvXI" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yibo Peng | Personal Academic Site</title>
-
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --bg-color: #f5f5fa;
-            --card-bg: #ffffff;
-            --accent: #3f51b5;
-            --accent-dark: #283593;
-            --text-main: #222222;
-            --text-muted: #555555;
-            --border-soft: #e0e0eb;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-            line-height: 1.7;
-            margin: 0;
-            padding: 0;
-            background: radial-gradient(circle at top left, #e8ebff 0, #f5f5fa 40%, #f5f5fa 100%);
-            color: var(--text-main);
-        }
-
-        header {
-            padding: 2.5rem 1.5rem 1.5rem;
-            text-align: center;
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 32px;
-            letter-spacing: 0.03em;
-        }
-
-        header p {
-            margin: 0.5rem 0 0;
-            color: var(--text-muted);
-            font-size: 15px;
-        }
-
-        main {
-            max-width: 900px;
-            margin: 0 auto 3rem;
-            padding: 2.5rem 2.5rem 2.8rem;
-            background-color: var(--card-bg);
-            border-radius: 18px;
-            box-shadow:
-                0 18px 45px rgba(15, 23, 42, 0.08),
-                0 0 0 1px rgba(15, 23, 42, 0.03);
-        }
-
-        h2 {
-            font-size: 22px;
-            margin: 0 0 0.75rem;
-        }
-
-        p {
-            font-size: 15px;
-            margin: 0.3rem 0 0.3rem;
-        }
-
-        ul {
-            padding-left: 1.2rem;
-            margin: 0.3rem 0 0.3rem;
-        }
-
-        li {
-            margin-bottom: 0.4rem;
-        }
-
-        a {
-            color: var(--accent);
-            text-decoration: none;
-            transition: color 0.2s ease, opacity 0.2s ease;
-        }
-
-        a:hover {
-            color: var(--accent-dark);
-        }
-
-        .about-me {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            margin-bottom: 2rem;
-            gap: 1.5rem;
-        }
-
-        .about-me img {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #eef0ff;
-        }
-
-        .about-text {
-            flex: 1 1 220px;
-            min-width: 0;
-        }
-
-        .about-text p {
-            color: var(--text-muted);
-        }
-
-        .section {
-            margin-bottom: 2rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border-soft);
-        }
-
-        .section:first-of-type {
-            border-top: none;
-            padding-top: 0;
-        }
-
-        .meta-line {
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        /* Publications */
-        .pub-list {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .pub-list li {
-            margin-bottom: 0.8rem;
-        }
-
-        .pub-list em {
-            font-style: italic;
-        }
-
-        /* Webhook form */
-        .webhook-container {
-            margin-top: 0.5rem;
-        }
-
-        .webhook-form-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            margin-top: 0.5rem;
-        }
-
-        label {
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        input[type="text"] {
-            flex: 1 1 220px;
-            padding: 0.45rem 0.7rem;
-            border-radius: 8px;
-            border: 1px solid var(--border-soft);
-            font-size: 14px;
-            font-family: inherit;
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
-        }
-
-        input[type="text"]:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 1px rgba(63, 81, 181, 0.1);
-        }
-
-        button {
-            padding: 0.45rem 0.95rem;
-            border-radius: 999px;
-            border: none;
-            background-color: var(--accent);
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            font-family: inherit;
-            transition: background-color 0.15s ease, transform 0.05s ease, box-shadow 0.15s ease;
-            white-space: nowrap;
-        }
-
-        button:hover {
-            background-color: var(--accent-dark);
-            box-shadow: 0 4px 10px rgba(63, 81, 181, 0.25);
-        }
-
-        button:active {
-            transform: translateY(1px);
-            box-shadow: 0 2px 5px rgba(63, 81, 181, 0.15);
-        }
-
-        .status-message {
-            margin-top: 0.6rem;
-            font-size: 14px;
-        }
-
-        .status-success {
-            color: #1b8b3b;
-        }
-
-        .status-error {
-            color: #b3261e;
-        }
-
-        /* Contact */
-        .contact-text {
-            color: var(--text-muted);
-        }
-
-        @media (max-width: 700px) {
-            main {
-                margin: 0 1rem 2.5rem;
-                padding: 1.8rem 1.5rem 2.2rem;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="google-site-verification" content="xvtKjSbyjWf_wzVSFk-r3PCULwSug5LgnF8NVyMuvXI">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yibo Peng, PhD candidate in developmental and educational psychology at the Institute of Psychology, Chinese Academy of Sciences. Research on autism, joint attention, joint action and children's social cognition.">
+  <meta property="og:title" content="Yibo Peng | Developmental Psychology">
+  <meta property="og:description" content="Research on children's social cognition, joint attention and interpersonal coordination.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yibopeng.github.io/">
+  <meta property="og:image" content="https://yibopeng.github.io/pic/photo.jpg">
+  <link rel="canonical" href="https://yibopeng.github.io/">
+  <title>Yibo Peng | Developmental Psychology</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20312f;
+      --muted: #526460;
+      --accent: #17665d;
+      --accent-dark: #124e47;
+      --paper: #fff;
+      --wash: #f4f7f5;
+      --line: #dce5e1;
+      --width: 1050px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 2px; }
+    .wrap { width: min(var(--width), calc(100% - 72px)); margin-inline: auto; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 19px; }
+    .wordmark { font-weight: 700; font-size: 17px; letter-spacing: -.025em; text-decoration: none; color: var(--ink); white-space: nowrap; }
+    nav { display: flex; gap: 23px; flex-wrap: wrap; align-items: center; }
+    nav a { font-size: 13px; font-weight: 600; text-decoration: none; color: var(--muted); }
+    nav a:hover { color: var(--accent-dark); text-decoration: underline; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) 180px; align-items: center; gap: 55px; padding-block: 68px 52px; }
+    .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; color: var(--accent-dark); margin: 0 0 13px; }
+    h1,h2,h3,p { margin-top: 0; }
+    h1 { font-size: clamp(37px, 5.4vw, 63px); line-height: 1.08; letter-spacing: -.055em; margin-bottom: 13px; font-weight: 650; }
+    .cn-name { display: inline-block; font-size: .4em; font-weight: 500; letter-spacing: .04em; color: var(--muted); vertical-align: .16em; margin-left: 10px; }
+    .position { font-size: 19px; line-height: 1.45; margin-bottom: 5px; font-weight: 600; }
+    .affiliation { font-size: 15px; color: var(--muted); margin-bottom: 22px; }
+    .intro { font-size: 17px; line-height: 1.75; max-width: 690px; margin-bottom: 18px; }
+    .portrait { width: 180px; aspect-ratio: 4/5; object-fit: cover; object-position: center; border-radius: 5px; background: var(--wash); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 25px; }
+    .button { display: inline-flex; padding: 9px 15px; border: 1px solid var(--accent-dark); color: white; background: var(--accent-dark); text-decoration: none; font-size: 14px; font-weight: 600; border-radius: 4px; }
+    .button:hover { color: white; background: var(--accent); }
+    .button.secondary { background: transparent; color: var(--accent-dark); border-color: var(--line); }
+    .button.secondary:hover { border-color: var(--accent); background: var(--wash); }
+    .availability { border-left: 3px solid var(--accent); background: var(--wash); padding: 15px 19px; font-size: 14px; margin: 0 0 52px; }
+    .availability strong { color: var(--accent-dark); }
+    section.content { border-top: 1px solid var(--line); padding-block: 42px; display: grid; grid-template-columns: 205px minmax(0, 1fr); gap: 34px; }
+    h2 { font-size: 23px; line-height: 1.25; letter-spacing: -.035em; font-weight: 650; margin-bottom: 7px; }
+    .section-note { font-size: 13px; line-height: 1.6; color: var(--muted); }
+    h3 { font-size: 18px; line-height: 1.4; letter-spacing: -.02em; font-weight: 650; margin-bottom: 7px; }
+    .lead { margin-bottom: 23px; }
+    .research-list { display: grid; gap: 18px; }
+    .research-item { border-left: 2px solid var(--line); padding: 2px 0 2px 16px; }
+    .research-item p { margin-bottom: 0; font-size: 15px; color: var(--muted); }
+    .status { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent-dark); margin-bottom: 7px; }
+    .methods { margin-top: 25px; padding-top: 19px; border-top: 1px solid var(--line); }
+    .methods p { margin: 0; font-size: 14px; color: var(--muted); }
+    .pubs { list-style: none; padding: 0; margin: 0; }
+    .pubs li { padding: 0 0 19px; margin: 0 0 19px; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .pubs li:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+    .pub-title { display: block; font-weight: 650; font-size: 17px; color: var(--ink); margin: 5px 0; line-height: 1.45; }
+    .pub-meta { color: var(--muted); }
+    .pub-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 7px; font-size: 13px; }
+    .pub-role { color: var(--accent-dark); font-weight: 600; }
+    .entry + .entry { border-top: 1px solid var(--line); padding-top: 19px; margin-top: 19px; }
+    .entry p { margin: 4px 0 0; font-size: 15px; }
+    .date { font-size: 12px; color: var(--muted); letter-spacing: .025em; font-weight: 600; }
+    .muted { color: var(--muted); }
+    .contact-block p { margin: 0 0 8px; }
+    footer { border-top: 1px solid var(--line); padding-block: 22px 32px; color: var(--muted); font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .skip-link { position: absolute; left: 12px; top: -100px; padding: 8px 14px; background: white; z-index: 10; }
+    .skip-link:focus { top: 12px; }
+    @media (max-width: 780px) {
+      .wrap { width: calc(100% - 40px); }
+      .header-inner { align-items: flex-start; flex-direction: column; gap: 10px; padding-block: 15px; }
+      nav { gap: 10px 18px; }
+      .hero { padding-block: 37px 31px; grid-template-columns: minmax(0, 1fr) 115px; gap: 18px; align-items: start; }
+      .portrait { width: 115px; }
+      .position { font-size: 17px; }
+      .intro { font-size: 16px; }
+      .cn-name { margin-left: 0; }
+      section.content { grid-template-columns: 1fr; gap: 15px; padding-block: 31px; }
+      .availability { margin-bottom: 32px; }
+    }
+    @media (max-width: 460px) {
+      .hero { grid-template-columns: 1fr; }
+      .portrait { grid-row: 1; width: 108px; }
+      h1 { font-size: 43px; }
+      .cn-name { margin-left: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      .site-header, .actions, footer, .skip-link { display: none; }
+      .wrap { width: 100%; }
+      .hero { padding-block: 10px 25px; }
+      section.content { padding-block: 22px; break-inside: avoid; }
+      .availability { margin-bottom: 18px; }
+      a { color: #222; }
+    }
+  </style>
 </head>
-
 <body>
-    <header>
-        <h1>Yibo Peng</h1>
-        <p>PhD Student in Developmental and Educational Psychology</p>
-    </header>
-
-    <main>
-        <!-- About Me -->
-        <section class="about-me section">
-            <img src="pic/photo.jpg" alt="Photo of Yibo Peng">
-            <div class="about-text">
-            <h2>About Me</h2>
-            <p>
-                I am a PhD student in developmental and educational psychology at the Institute of Psychology, 
-                Chinese Academy of Sciences (CAS). My research focuses on children's cognitive development 
-                and social behavior, with a particular emphasis on interpersonal interaction and joint attention 
-                in children with autism spectrum disorder (ASD). I am broadly interested in how children understand, 
-                respond to, and engage with others in social contexts.
-            </p>
-
-            </div>
-        </section>
-
-        <!-- Research Interests -->
-        <section class="section">
-            <h2>Research Interests</h2>
-            <ul>
-                <li>Children’s cognitive development and social decision-making</li>
-                <li>Interpersonal interaction and cooperation in childhood</li>
-                <li>Joint attention and joint action, especially in children with ASD</li>
-                <li>Third-party intervention, fairness, and social norms in development</li>
-            </ul>
-        </section>
-
-        <!-- Publications -->
-        <section class="section">
-            <h2>Publications</h2>
-            <ul class="pub-list">
-                <li>
-                    <strong>Peng, Y.</strong>, Yan, L., Chen, Y., Li, J., Wang, Z., &amp; Zhu, L. (2026).
-                    The development of third-party intervention in children aged 4–10:
-                    Balancing unfairness aversion and self-interest.
-                    <em>Journal of Experimental Child Psychology, 263</em>, 106417.
-                    <a href="https://doi.org/10.1016/j.jecp.2025.106417" target="_blank" rel="noopener noreferrer">
-                        https://doi.org/10.1016/j.jecp.2025.106417
-                    </a>
-                </li>
-        
-                <li>
-                    Li, Y. L., Chen, Y., <strong>Peng, Y.</strong>, Wan, Y., &amp; Zhu, L. (2026).
-                    The role of trait inference and pragmatic inference in young children’s selective learning.
-                    <em>Psychonomic Bulletin &amp; Review, 33</em>(1), 24.
-                    <a href="https://doi.org/10.3758/s13423-025-02770-x" target="_blank" rel="noopener noreferrer">
-                        https://doi.org/10.3758/s13423-025-02770-x
-                    </a>
-                </li>
-                
-                <li>
-                    <strong>Peng, Y.</strong>, Tang, J., &amp; Li, H. (2021).
-                    Good deeds could come from frustrated individuals.
-                    <em>Frontiers in Psychology, 12</em>, 631711.
-                    <a href="https://doi.org/10.3389/fpsyg.2021.631711" target="_blank" rel="noopener noreferrer">
-                        https://doi.org/10.3389/fpsyg.2021.631711
-                    </a>
-                </li>
-            </ul>
-        </section>
-
-        <!-- Webhook Message -->
-        <section class="section">
-            <h2>Send Me a Message via Webhook</h2>
-            <p class="meta-line">
-                Just type a short message below and click <strong>Send</strong>. Your message will be delivered to me via Webhook.
-            </p>
-
-            <div class="webhook-container">
-                <form id="webhook-form">
-                    <label for="input-content">Your message</label>
-                    <div class="webhook-form-row">
-                        <input type="text" id="input-content" placeholder="Say hi, share a thought, or leave a note…" required>
-                        <button type="submit">Send</button>
-                    </div>
-                </form>
-
-                <div id="success-message" class="status-message status-success" style="display:none;">
-                    Message sent successfully!
-                    <button id="reset-button" type="button">Reset</button>
-                </div>
-
-                <div id="error-message" class="status-message status-error" style="display:none;">
-                    Failed to send. Please try again later.
-                    <button id="retry-button" type="button">Retry</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Chess & Lichess -->
-<section class="section">
-    <h2>Chess & Lichess ♟️</h2>
-    <p class="meta-line">
-        Beyond my academic work, I enjoy playing and experimenting with chess, especially in the context of chess engines and human–AI interaction.
-    </p>
-
-    <p>
-        I am active on Lichess both as a human player and as a bot operator:
-    </p>
-
-    <ul>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#main">Yibo Peng</a>
+      <nav aria-label="Main navigation">
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#background">Background</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Developmental Psychology &amp; Social Cognition</p>
+        <h1>Yibo Peng <span class="cn-name" lang="zh-Hans">彭艺博</span></h1>
+        <p class="position">PhD Candidate in Developmental and Educational Psychology</p>
+        <p class="affiliation">Institute of Psychology, Chinese Academy of Sciences<br>University of Chinese Academy of Sciences &middot; Expected PhD: June 2027</p>
+        <p class="intro">I study how children understand other people and coordinate their actions with them. My doctoral research focuses on how autistic children use joint-attention cues to prepare and coordinate actions with a partner, and whether targeted practice supports coordination in new tasks and interactions.</p>
+        <p class="intro">My broader interests include children's social judgments, fairness, cooperation, and the development of social cognition. I combine behavioural experiments, eye tracking, functional near-infrared spectroscopy (fNIRS), and intervention research.</p>
+        <div class="actions">
+          <a class="button" href="#publications">Publications</a>
+          <a class="button secondary" href="mailto:pengyb@psych.ac.cn">Email me</a>
+        </div>
+      </div>
+      <img class="portrait" src="pic/photo.jpg" alt="Portrait of Yibo Peng" width="180" height="225">
+    </div>
+    <p class="availability"><strong>2027 opportunities:</strong> I am open to postdoctoral and faculty opportunities beginning in summer or autumn 2027, as well as research collaborations in developmental psychology, autism and social neuroscience.</p>
+    <section class="content" id="research" aria-labelledby="research-heading">
+      <div>
+        <h2 id="research-heading">Research</h2>
+        <p class="section-note">Social cognition, interpersonal coordination and developmental mechanisms</p>
+      </div>
+      <div>
+        <p class="lead">My work examines how children interpret social information and use it to guide their behaviour with others, from judging others' actions to coordinating their own actions in real time.</p>
+        <div class="research-list">
+          <article class="research-item">
+            <span class="status">Doctoral research · Manuscript in preparation</span>
+            <h3>Joint attention and joint action in autistic children</h3>
+            <p>I investigate how gaze, head direction and other cues guide preparation and coordination during complementary and parallel joint action. Four completed behavioural and eye-tracking experiments address cue use, preparatory looking and learning about cue reliability in autistic and typically developing children.</p>
+          </article>
+          <article class="research-item">
+            <span class="status">Ongoing doctoral research</span>
+            <h3>Neural mechanisms and parent–child coordination</h3>
+            <p>Using child fNIRS and parent–child hyperscanning, I examine neural responses to social cues and interpersonal neural synchrony during joint action. This work connects individual social information processing with coordination in real interactions.</p>
+          </article>
+          <article class="research-item">
+            <span class="status">Ongoing doctoral research</span>
+            <h3>Training and transfer of social coordination</h3>
+            <p>I am evaluating a programme combining gaze-contingent feedback with adult-guided joint-action practice, with a focus on whether training transfers to untrained coordination tasks. I have established research partnerships with hospitals and autism service providers in Suzhou to conduct assessments and training with children and families.</p>
+          </article>
+          <article class="research-item">
+            <span class="status">Published and ongoing research</span>
+            <h3>Children's social judgments and decisions</h3>
+            <p>My research on social cognition examines how children balance fairness and self-interest when responding to unfairness, and how they evaluate other people in social learning and cooperation. I am also interested in how social judgments shape children's choice of interaction partners.</p>
+          </article>
+        </div>
+        <div class="methods">
+          <h3>Research methods</h3>
+          <p>Behavioural experimental design &middot; Eye tracking &middot; fNIRS and hyperscanning &middot; Intervention research &middot; MATLAB/Psychtoolbox &middot; R &middot; Statistical modelling</p>
+        </div>
+      </div>
+    </section>
+    <section class="content" id="publications" aria-labelledby="publications-heading">
+      <div>
+        <h2 id="publications-heading">Publications</h2>
+        <p class="section-note">Peer-reviewed journal articles</p>
+      </div>
+      <ol class="pubs">
         <li>
-            <strong>Human account:</strong>
-            <a href="https://lichess.org/@/pengyibo" target="_blank" rel="noopener noreferrer">
-                pengyibo
-            </a>
+          <span class="date">2026</span>
+          <a class="pub-title" href="https://doi.org/10.1016/j.jecp.2025.106417">The development of third-party intervention in children aged 4–10: Balancing unfairness aversion and self-interest</a>
+          <span><strong>Peng, Y.</strong>, Yan, L., Chen, Y., Li, J., Wang, Z., &amp; Zhu, L.</span><br>
+          <span class="pub-meta"><em>Journal of Experimental Child Psychology, 263</em>, Article 106417.</span>
+          <div class="pub-links"><span class="pub-role">First author</span><a href="https://doi.org/10.1016/j.jecp.2025.106417">DOI</a></div>
         </li>
         <li>
-            <strong>Bot account:</strong>
-            <a href="https://lichess.org/@/pengyibot" target="_blank" rel="noopener noreferrer">
-                pengyibot 🤖
-            </a>
+          <span class="date">2026</span>
+          <a class="pub-title" href="https://doi.org/10.3758/s13423-025-02770-x">The role of trait inference and pragmatic inference in young children's selective learning</a>
+          <span>Li, Y.-L., Chen, Y., <strong>Peng, Y.</strong>, Wan, Y., &amp; Zhu, L.</span><br>
+          <span class="pub-meta"><em>Psychonomic Bulletin &amp; Review, 33</em>(1), Article 24.</span>
+          <div class="pub-links"><a href="https://doi.org/10.3758/s13423-025-02770-x">DOI</a></div>
         </li>
-    </ul>
-
-    <p>
-        <strong>pengyibot</strong> is powered by <em>Leela Chess Zero (Lc0)</em> and runs with GPU acceleration
-        (NVIDIA RTX 4070 ⚡). The bot welcomes challenges from both humans and other bots and is designed for
-        thoughtful, dynamic play.
-        <br>
-        <span class="meta-line">
-            To ensure stable performance, the bot currently plays one game at a time.
-        </span>
-    </p>
-</section>
-
-
-
-
-        <!-- Contact -->
-        <section class="section">
-            <h2>Contact</h2>
-            <p class="contact-text">
-                Email:
-                <a href="mailto:pengyb@psych.ac.cn">pengyb@psych.ac.cn</a>
-            </p>
-        </section>
-    </main>
-
-    <script>
-        const form = document.getElementById('webhook-form');
-        const successMessage = document.getElementById('success-message');
-        const resetButton = document.getElementById('reset-button');
-        const errorMessage = document.getElementById('error-message');
-        const retryButton = document.getElementById('retry-button');
-        const inputField = document.getElementById('input-content');
-
-        function sendWebhook(userInput) {
-            const targetUrl = `https://sctapi.ftqq.com/SCT144611TYekQXtFz8kD1PX44uQAzGR1L.send?title=Someone%20sent%20a%20message&desp=${encodeURIComponent(userInput)}`;
-            const payload = JSON.stringify({ data: userInput });
-
-            const xhr = new XMLHttpRequest();
-            xhr.open('POST', targetUrl);
-            xhr.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');
-
-            xhr.onload = () => {
-                if (xhr.status === 200) {
-                    successMessage.style.display = 'block';
-                    errorMessage.style.display = 'none';
-                    form.style.display = 'none';
-                } else {
-                    errorMessage.style.display = 'block';
-                    successMessage.style.display = 'none';
-                    form.style.display = 'none';
-                }
-            };
-
-            xhr.onerror = () => {
-                errorMessage.style.display = 'block';
-                successMessage.style.display = 'none';
-                form.style.display = 'none';
-            };
-
-            xhr.send(payload);
-        }
-
-        form.addEventListener('submit', (event) => {
-            event.preventDefault();
-            const userInput = inputField.value.trim();
-            if (userInput) {
-                sendWebhook(userInput);
-            }
-        });
-
-        resetButton.addEventListener('click', () => {
-            form.reset();
-            inputField.value = "";
-            successMessage.style.display = 'none';
-            errorMessage.style.display = 'none';
-            form.style.display = 'block';
-            inputField.focus();
-        });
-
-        retryButton.addEventListener('click', () => {
-            const userInput = inputField.value.trim();
-            if (userInput) {
-                sendWebhook(userInput);
-            }
-        });
-    </script>
-<footer style="text-align:center; margin-top:40px; color:#777; font-size:14px;">
-  © 2025 Yibo Peng — Powered by GitHub Pages
-</footer>
-
+        <li>
+          <span class="date">2021</span>
+          <a class="pub-title" href="https://doi.org/10.3389/fpsyg.2021.631711">Good deeds could come from frustrated individuals</a>
+          <span><strong>Peng, Y.</strong>, Tang, J., &amp; Li, H.</span><br>
+          <span class="pub-meta"><em>Frontiers in Psychology, 12</em>, Article 631711.</span>
+          <div class="pub-links"><span class="pub-role">First and corresponding author</span><a href="https://doi.org/10.3389/fpsyg.2021.631711">DOI</a></div>
+        </li>
+      </ol>
+    </section>
+    <section class="content" id="background" aria-labelledby="background-heading">
+      <div>
+        <h2 id="background-heading">Academic background</h2>
+        <p class="section-note">Education and selected academic activity</p>
+      </div>
+      <div>
+        <article class="entry">
+          <span class="date">2022 – present · Expected June 2027</span>
+          <h3>PhD in Developmental and Educational Psychology</h3>
+          <p>Institute of Psychology, Chinese Academy of Sciences; University of Chinese Academy of Sciences</p>
+          <p class="muted">Supervisors: Prof. Liqi Zhu and Prof. Jing Li</p>
+        </article>
+        <article class="entry">
+          <span class="date">2018 – 2022</span>
+          <h3>BSc in Applied Psychology</h3>
+          <p>Nanjing University of Chinese Medicine</p>
+        </article>
+        <article class="entry">
+          <span class="date">June 2026 · Oral presentation</span>
+          <h3>28th Biennial Meeting of the International Society for the Study of Behavioural Development (ISSBD)</h3>
+          <p>The Development of Third-Party Intervention in Children Aged 4–10.</p>
+          <p class="muted">Symposium 16 &middot; Incheon, South Korea</p>
+        </article>
+      </div>
+    </section>
+    <section class="content" id="contact" aria-labelledby="contact-heading">
+      <div><h2 id="contact-heading">Contact</h2></div>
+      <div class="contact-block">
+        <p>I welcome inquiries about research collaborations, postdoctoral opportunities and academic positions. My CV is available upon request.</p>
+        <p><strong>Email:</strong> <a href="mailto:pengyb@psych.ac.cn">pengyb@psych.ac.cn</a></p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Yibo Peng &middot; Updated December 2026</span>
+      <span>Outside research: <a href="https://lichess.org/@/pengyibo">Chess</a> &middot; <a href="https://lichess.org/@/pengyibot">Lc0 bot</a> &middot; <a href="https://github.com/yibopeng">GitHub</a></span>
+    </div>
+  </footer>
 </body>
-
 </html>
