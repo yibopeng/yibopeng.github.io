@@ -41,7 +41,7 @@
     nav { display: flex; gap: 23px; flex-wrap: wrap; align-items: center; }
     nav a { font-size: 13px; font-weight: 600; text-decoration: none; color: var(--muted); }
     nav a:hover { color: var(--accent-dark); text-decoration: underline; }
-    .hero { display: grid; grid-template-columns: minmax(0, 1fr) 180px; align-items: center; gap: 55px; padding-block: 68px 52px; }
+    .hero { display: grid; grid-template-columns: minmax(0,1fr) 205px; align-items: center; gap: 0 52px; padding-block: 54px 42px; }
     .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; color: var(--accent-dark); margin: 0 0 13px; }
     h1,h2,h3,p { margin-top: 0; }
     h1 { font-size: clamp(37px, 5.4vw, 63px); line-height: 1.08; letter-spacing: -.055em; margin-bottom: 13px; font-weight: 650; }
@@ -49,7 +49,7 @@
     .position { font-size: 19px; line-height: 1.45; margin-bottom: 5px; font-weight: 600; }
     .affiliation { font-size: 15px; color: var(--muted); margin-bottom: 22px; }
     .intro { font-size: 17px; line-height: 1.75; max-width: 690px; margin-bottom: 18px; }
-    .portrait { display: block; width: 180px; height: 225px; aspect-ratio: 4/5; object-fit: cover; object-position: center; border-radius: 5px; background: var(--wash); }
+    .portrait { display: block; width: 100%; height: auto; grid-column: 2; grid-row: 1 / 3; border-radius: 5px; background: var(--wash); }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 25px; }
     .button { display: inline-flex; padding: 9px 15px; border: 1px solid var(--accent-dark); color: white; background: var(--accent-dark); text-decoration: none; font-size: 14px; font-weight: 600; border-radius: 4px; }
     .button:hover { color: white; background: var(--accent); }
@@ -61,7 +61,6 @@
     h2 { font-size: 23px; line-height: 1.25; letter-spacing: -.035em; font-weight: 650; margin-bottom: 7px; }
     .section-note { font-size: 13px; line-height: 1.6; color: var(--muted); }
     h3 { font-size: 18px; line-height: 1.4; letter-spacing: -.02em; font-weight: 650; margin-bottom: 7px; }
-    .lead { margin-bottom: 23px; }
     .research-list { display: grid; gap: 18px; }
     .research-item { border-left: 2px solid var(--line); padding: 2px 0 2px 16px; }
     .research-item p { margin-bottom: 0; font-size: 15px; color: var(--muted); }
@@ -84,23 +83,57 @@
     .footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .skip-link { position: absolute; left: 12px; top: -100px; padding: 8px 14px; background: white; z-index: 10; }
     .skip-link:focus { top: 12px; }
-    @media (max-width: 780px) {
-      .wrap { width: calc(100% - 40px); }
-      .header-inner { align-items: flex-start; flex-direction: column; gap: 10px; padding-block: 15px; }
-      nav { gap: 10px 18px; }
-      .hero { padding-block: 37px 31px; grid-template-columns: minmax(0, 1fr) 152px; gap: 24px; align-items: start; }
-      .portrait { width: 152px; height: 152px; aspect-ratio: 1/1; }
+    .summary { grid-column: 1; }
+    .intro { line-height: 1.65; margin-bottom: 12px; }
+    .methods p + p { margin-top: 10px; }
+    .section-note { margin-bottom: 0; }
+    .research-item p + p { margin-top: 10px; }
+    .entry h3 { margin: 3px 0; }
+    .entry .date, .pubs .date { color: var(--accent); }
+    .availability { margin-bottom: 40px; }
+    .availability strong { margin-right: 8px; }
+    .pubs .pub-links { align-items: baseline; gap: 14px; }
+
+    @media (min-width: 651px) { .affiliation span::before { content: "· "; } }
+    @media (max-width: 860px) {
+      .wrap { width: calc(100% - 44px); }
+      .header-inner { gap: 12px; }
+      nav { gap: 6px 15px; }
+      .hero { padding-block: 34px 30px; grid-template-columns: minmax(0,1fr) 154px; gap: 18px 22px; }
+      .portrait { grid-row: 1; }
+      .summary { grid-column: 1 / -1; }
+      .affiliation { margin-bottom: 0; }
       .position { font-size: 17px; }
       .intro { font-size: 16px; }
-      .cn-name { margin-left: 0; }
-      section.content { grid-template-columns: 1fr; gap: 15px; padding-block: 31px; }
-      .availability { margin-bottom: 32px; }
+      .cn-name { margin-left: 4px; }
+      section.content { grid-template-columns: 1fr; gap: 16px; padding-block: 30px; }
+      .availability { margin-bottom: 28px; }
+      .actions { margin-top: 18px; }
     }
-    @media (max-width: 460px) {
-      .hero { grid-template-columns: 1fr; }
-      .portrait { grid-row: 1; width: 160px; height: 160px; aspect-ratio: 1/1; }
-      h1 { font-size: 43px; }
-      .cn-name { margin-left: 8px; }
+    @media (max-width: 650px) {
+      .header-inner { flex-direction: column; align-items: start; gap: 6px; padding-block: 12px; }
+      nav { width: 100%; justify-content: space-between; gap: 4px; }
+      nav a[href="#service"] { display: none; }
+      .hero > div:first-child { text-align: center; text-wrap: balance; }
+      .affiliation { line-height: 1.55; }
+      .affiliation span { display: block; }
+      .portrait { justify-self: center; }
+      .actions { justify-content: center; }
+      .wordmark { display: none; }
+      .header-inner { padding-block: 10px; }
+      nav a { padding-block: 3px; }
+      .hero { grid-template-columns: 1fr; gap: 16px; padding-top: 24px; }
+      .portrait { grid-column: 1; grid-row: 1; width: min(46vw, 170px); }
+      .eyebrow { font-size: 11px; letter-spacing: .09em; margin-bottom: 8px; }
+      h1 { font-size: 43px; margin-bottom: 10px; }
+      .cn-name { margin-left: 6px; }
+      .affiliation { font-size: 14px; }
+      .availability strong { display: block; }
+      .research-item { padding-left: 12px; }
+    }
+    @media (max-width: 360px) {
+      nav a { font-size: 12px; }
+      .wrap { width: calc(100% - 28px); }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     @media print {
@@ -123,6 +156,7 @@
         <a href="#publications">Publications</a>
         <a href="#background">Education</a>
         <a href="#presentations">Talks</a>
+        <a href="#service">Service</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -133,49 +167,47 @@
         <p class="eyebrow">Developmental Psychology &amp; Social Cognition</p>
         <h1>Yibo Peng <span class="cn-name" lang="zh-Hans">彭艺博</span></h1>
         <p class="position">PhD Candidate in Developmental and Educational Psychology</p>
-        <p class="affiliation">Institute of Psychology, Chinese Academy of Sciences<br>University of Chinese Academy of Sciences &middot; Expected PhD: June 2027</p>
-        <p class="intro">I study how children understand other people and coordinate their actions with them. My doctoral research focuses on how autistic children use joint-attention cues to prepare and coordinate actions with a partner, and whether targeted practice supports coordination in new tasks and interactions.</p>
-        <p class="intro">My broader interests include children's social judgments, fairness, cooperation, and the development of social cognition. I combine behavioural experiments, eye tracking, functional near-infrared spectroscopy (fNIRS), and intervention research.</p>
+        <p class="affiliation">Institute of Psychology, Chinese Academy of Sciences<br>University of Chinese Academy of Sciences <span>Expected PhD: June 2027</span></p>
+      </div>
+      <div class="summary">
+        <p class="intro">I study how children share attention and coordinate their actions with others. My doctoral work focuses on joint action in autistic children, particularly in parent–child interactions.</p>
+        <p class="intro">I also study how children respond to unfairness and how they decide whom to learn from.</p>
         <div class="actions">
           <a class="button" href="#publications">Publications</a>
           <a class="button secondary" href="mailto:pengyb@psych.ac.cn">Email me</a>
         </div>
       </div>
-      <img class="portrait" src="pic/photo.jpg" alt="Portrait of Yibo Peng" width="180" height="225">
+      <img class="portrait" src="pic/photo.jpg" alt="Portrait of Yibo Peng" width="1003" height="1320">
     </div>
-    <p class="availability"><strong>2027 opportunities:</strong> I am open to postdoctoral and faculty opportunities beginning in summer or autumn 2027, as well as research collaborations in developmental psychology, autism and social neuroscience.</p>
+    <p class="availability"><strong>Summer or autumn 2027</strong> I am open to postdoctoral and faculty positions in developmental psychology, autism research and social neuroscience.</p>
     <section class="content" id="research" aria-labelledby="research-heading">
       <div>
         <h2 id="research-heading">Research</h2>
-        <p class="section-note">Social cognition, interpersonal coordination and developmental mechanisms</p>
+        <p class="section-note">Joint attention, coordinated action and social judgement</p>
       </div>
       <div>
-        <p class="lead">My work examines how children interpret social information and use it to guide their behaviour with others, from judging others' actions to coordinating their own actions in real time.</p>
+        <p>The two manuscripts below draw on my doctoral dissertation, which includes four studies and eight experiments on joint action in autistic children.</p>
         <div class="research-list">
           <article class="research-item">
-            <span class="status">Doctoral research · Manuscript in preparation</span>
+            <span class="status">First-author manuscript in preparation</span>
             <h3>Joint attention and joint action in autistic children</h3>
-            <p>I investigate how gaze, head direction and other cues guide preparation and coordination during complementary and parallel joint action. Four completed behavioural and eye-tracking experiments address cue use, preparatory looking and learning about cue reliability in autistic and typically developing children.</p>
+            <p>How do children use social cues to anticipate a partner’s actions and plan their own? I combine behavioural experiments, eye tracking and computational modelling to study these processes in autistic and typically developing children.</p>
           </article>
           <article class="research-item">
-            <span class="status">Ongoing doctoral research</span>
-            <h3>Neural mechanisms and parent–child coordination</h3>
-            <p>Using child fNIRS and parent–child hyperscanning, I examine neural responses to social cues and interpersonal neural synchrony during joint action. This work connects individual social information processing with coordination in real interactions.</p>
+            <span class="status">First-author manuscript in preparation</span>
+            <h3>Neural mechanisms and interventions for social coordination</h3>
+            <p>I use fNIRS and parent–child hyperscanning to study brain activity during joint action. I also investigate whether interventions can help autistic children coordinate with others across different activities.</p>
           </article>
           <article class="research-item">
-            <span class="status">Ongoing doctoral research</span>
-            <h3>Training and transfer of social coordination</h3>
-            <p>I am evaluating a programme combining gaze-contingent feedback with adult-guided joint-action practice, with a focus on whether training transfers to untrained coordination tasks. I have established research partnerships with hospitals and autism service providers in Suzhou to conduct assessments and training with children and families.</p>
-          </article>
-          <article class="research-item">
-            <span class="status">Published and ongoing research</span>
-            <h3>Children's social judgments and decisions</h3>
-            <p>My research on social cognition examines how children balance fairness and self-interest when responding to unfairness, and how they evaluate other people in social learning and cooperation. I am also interested in how social judgments shape children's choice of interaction partners.</p>
+            <span class="status">Social judgement and decision-making</span>
+            <h3>How do children respond to unfairness?</h3>
+            <p>In a <a href="#jecp">study of 196 children aged 4–10</a>, we asked how much children would give up to punish unfair behaviour or compensate someone who received less. I used dynamic time warping to identify patterns in their choices across levels of unfairness.</p>
           </article>
         </div>
         <div class="methods">
-          <h3>Research methods</h3>
-          <p>Behavioural experimental design &middot; Eye tracking &middot; fNIRS and hyperscanning &middot; Intervention research &middot; MATLAB/Psychtoolbox &middot; R &middot; Statistical modelling</p>
+          <h3>Methods and training</h3>
+          <p>I design behavioural tasks in MATLAB with Psychtoolbox and use eye tracking and functional near-infrared spectroscopy (fNIRS), including parent–child hyperscanning. I contributed to a brain development research programme (<span lang="zh-Hans">脑智计划</span>) and earned certification as an EEG experimenter.</p>
+          <p>I use R and MATLAB for statistical analysis and computational modelling. My methods include hierarchical Bayesian modelling, Rescorla–Wagner learning models, simulation and participant-level cross-validation.</p>
         </div>
       </div>
     </section>
@@ -185,7 +217,7 @@
         <p class="section-note">Peer-reviewed journal articles</p>
       </div>
       <ol class="pubs">
-        <li>
+        <li id="jecp">
           <span class="date">2026</span>
           <a class="pub-title" href="https://doi.org/10.1016/j.jecp.2025.106417">The development of third-party intervention in children aged 4–10: Balancing unfairness aversion and self-interest</a>
           <span><strong>Peng, Y.</strong>, Yan, L., Chen, Y., Li, J., Wang, Z., &amp; Zhu, L.</span><br>
@@ -216,8 +248,9 @@
         <article class="entry">
           <span class="date">2022 – present · Expected June 2027</span>
           <h3>PhD in Developmental and Educational Psychology</h3>
-          <p>Institute of Psychology, Chinese Academy of Sciences; University of Chinese Academy of Sciences</p>
-          <p class="muted">Supervisors: Prof. Liqi Zhu and Prof. Jing Li</p>
+          <p>Institute of Psychology, Chinese Academy of Sciences<br>University of Chinese Academy of Sciences</p>
+          <p class="muted">Supervised by Liqi Zhu and Jing Li</p>
+          <p>Merit Student Award (<span lang="zh-Hans">三好学生</span>), Institute of Psychology, Chinese Academy of Sciences</p>
         </article>
         <article class="entry">
           <span class="date">2018 – 2022</span>
@@ -229,28 +262,44 @@
     <section class="content" id="presentations" aria-labelledby="presentations-heading">
       <div>
         <h2 id="presentations-heading">Selected presentations</h2>
-        <p class="section-note">Conference talks</p>
+        <p class="section-note">Conferences and workshops</p>
       </div>
       <div>
         <article class="entry">
-          <span class="date">June 2026 · Oral presentation</span>
+          <span class="date">20 November 2026 · Online presentation</span>
+          <h3>Roots of Politics Workshop</h3>
+          <p>The development of third-party intervention in children aged 4–10: Costly norm enforcement in a Chinese resource-distribution context.</p>
+          <p class="muted">University of Stavanger, Norway</p>
+        </article>
+        <article class="entry">
+          <span class="date">25 June 2026 · Oral presentation</span>
           <h3>28th Biennial Meeting of the International Society for the Study of Behavioural Development (ISSBD)</h3>
-          <p>The Development of Third-Party Intervention in Children Aged 4–10.</p>
-          <p class="muted">Symposium 16 &middot; Incheon, South Korea</p>
+          <p>The development of third-party intervention in children aged 4–10.</p>
+          <p class="muted">Symposium 16 · Incheon, South Korea</p>
+        </article>
+        <article class="entry">
+          <span class="date">29 November – 1 December 2024 · Oral presentation</span>
+          <h3>17th Annual Conference of the Developmental Psychology Professional Committee, Chinese Psychological Society</h3>
+          <p>Developmental Psychology Rising Star Award</p>
+          <p class="muted">Graduate research forum · Hangzhou, China</p>
         </article>
       </div>
+    </section>
+    <section class="content" id="service" aria-labelledby="service-heading">
+      <div><h2 id="service-heading">Journal peer review</h2></div>
+      <div class="contact-block"><p>Ad hoc reviewer for <em>British Journal of Developmental Psychology</em> and <em>Scientific Reports</em>.</p></div>
     </section>
     <section class="content" id="contact" aria-labelledby="contact-heading">
       <div><h2 id="contact-heading">Contact</h2></div>
       <div class="contact-block">
-        <p>I welcome inquiries about research collaborations, postdoctoral opportunities and academic positions. My CV is available upon request.</p>
+        <p>Please email me about research collaborations or academic positions. I’m happy to share my CV on request.</p>
         <p><strong>Email:</strong> <a href="mailto:pengyb@psych.ac.cn">pengyb@psych.ac.cn</a></p>
       </div>
     </section>
   </main>
   <footer>
     <div class="wrap footer-inner">
-      <span>© 2026 Yibo Peng &middot; Updated December 2026</span>
+      <span>© 2026 Yibo Peng &middot; Updated 18 December 2026</span>
       <span>Outside research: <a href="https://lichess.org/@/pengyibo">Chess</a> &middot; <a href="https://lichess.org/@/pengyibot">Lc0 bot</a> &middot; <a href="https://github.com/yibopeng">GitHub</a></span>
     </div>
   </footer>
